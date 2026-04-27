@@ -82,10 +82,10 @@
 (use-package rainbow-mode
   :hook (prog-mode . rainbow-mode))
 
-(use-package dashboard
-  :config
-  (setq dashboard-items '((projects  . 10)))
-  (dashboard-setup-startup-hook))
+;(use-package dashboard
+; :config
+; (setq dashboard-items '((projects  . 10)))
+; (dashboard-setup-startup-hook))
 
 (use-package vertico
   :config (vertico-mode))
@@ -109,8 +109,7 @@
   :config (global-flycheck-mode))
 
 (use-package cmake-mode)
-(use-package go-mode)
-(use-package haskell-mode)
+; (use-package haskell-mode)
 
 (use-package lsp-mode
   :custom
@@ -120,8 +119,7 @@
   :hook ((c++-mode . lsp-deferred)
          (c-mode . lsp-deferred)
          (java-mode . lsp-deferred)
-         (go-mode . lsp-deferred)
-         (haskell-mode . lsp-deferred)
+ ;        (haskell-mode . lsp-deferred)
          (before-save . lsp-format-buffer)))
 
 
