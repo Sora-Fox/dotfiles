@@ -5,7 +5,7 @@ unknown="n/a"
 interval=3
 date_format="%m/%d %I:%M"
 
-battery_dev=$(ls /sys/class/power_supply 2>/dev/null | grep -E '^BAT' | head -n1)
+battery_dev=$(ls -1 /sys/class/power_supply 2>/dev/null | grep -E '^BAT' | head -n1)
 if [ -n "$battery_dev" ]; then
   battery_path="/sys/class/power_supply/$battery_dev"
 else
@@ -29,8 +29,16 @@ while true; do
         *) bat_symbol="$unknown" ;;
     esac
     bat_perc=$(cat "$battery_path"/capacity 2>/dev/null || echo "$unknown")
+    wpa_state=$(wpa_cli status 2>/dev/null | grep -oP "^wpa_state=\K.*" || echo "$unknown")
+    wpa_ssid=$(wpa_cli status 2>/dev/null | grep -oP "^ssid=\K.*" || echo "")
+    if [ -n "${wpa_ssid}" ]; then
+      net="${wpa_state}: ${wpa_ssid}"
+    else
+      net="${wpa_state}"
+    fi
 
-    status="[$datetime]"
+    status="[${net}]"
+    status+=" [${datetime}]"
     status+=" [RAM ${ram}G]"
     status+=" [CPU ${cpu}%]"
     status+=" [TMP ${cpu_temp}°C]"
