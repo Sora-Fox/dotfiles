@@ -53,25 +53,25 @@
 (use-package saveplace
   :init (save-place-mode 1))
 
-(use-package org
-  :ensure nil
-  :custom
-  (org-startup-indented t)
-  (org-startup-truncated nil)
-  (org-todo-keywords '((sequence "TODO" "BUSY" "HOLD" "|" "DONE" "DROP")))
-  (org-todo-keyword-faces '(("TODO" . "#ff5370")
-                            ("BUSY" . "#ffcb6b")
-                            ("HOLD" . "#c792ea")
-                            ("DONE" . "#c3e88d")
-                            ("DROP" . "#676E95"))))
+;(use-package org
+;  :ensure nil
+;  :custom
+;  (org-startup-indented t)
+;  (org-startup-truncated nil)
+;  (org-todo-keywords '((sequence "TODO" "BUSY" "HOLD" "|" "DONE" "DROP")))
+;  (org-todo-keyword-faces '(("TODO" . "#ff5370")
+;                            ("BUSY" . "#ffcb6b")
+;                            ("HOLD" . "#c792ea")
+;                            ("DONE" . "#c3e88d")
+;                            ("DROP" . "#676E95"))))
 
-(use-package ansi-color
-  :hook (compilation-filter . ansi-color-compilation-filter))
+;(use-package ansi-color
+;  :hook (compilation-filter . ansi-color-compilation-filter))
 
-(use-package doom-themes
-  :demand t
-  :config (load-theme 'doom-material-dark t))
-;; (load-theme 'modus-vivendi t)
+;; (use-package doom-themes
+;;   :demand t
+;;   :config (load-theme 'doom-material-dark t))
+(load-theme 'modus-vivendi t)
 
 (use-package hl-todo
   :hook (prog-mode . hl-todo-mode))
@@ -98,12 +98,12 @@
   (completion-styles '(orderless basic))
   (completion-category-overrides '((file (styles basic partial-completion)))))
 
-(use-package tree-sitter
-  :hook ((c++-mode . tree-sitter-hl-mode)
-         (c-mode . tree-sitter-hl-mode))
-  :config (global-tree-sitter-mode))
-
-(use-package tree-sitter-langs)
+;(use-package tree-sitter
+;  :hook ((c++-mode . tree-sitter-hl-mode)
+;         (c-mode . tree-sitter-hl-mode))
+;  :config (global-tree-sitter-mode))
+;
+;(use-package tree-sitter-langs)
 
 (use-package flycheck
   :config (global-flycheck-mode))
@@ -122,9 +122,8 @@
  ;        (haskell-mode . lsp-deferred)
          (before-save . lsp-format-buffer)))
 
-
-(use-package ccls
-  :custom (ccls-executable "ccls"))
+;(use-package ccls
+;  :custom (ccls-executable "ccls"))
 
 (use-package company
   :hook (prog-mode . company-mode)
